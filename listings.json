@@ -1,26 +1,6 @@
 [
   {
-    "listing": "/programming-technology.html",
-    "items": []
-  },
-  {
-    "listing": "/index.html",
-    "items": []
-  },
-  {
-    "listing": "/economics-public-policy.html",
-    "items": []
-  },
-  {
-    "listing": "/climate-energy-socioeconomic-systems.html",
-    "items": []
-  },
-  {
-    "listing": "/ai-agents.html",
-    "items": []
-  },
-  {
-    "listing": "/articles.html",
+    "listing": "/energy-carbon-economics.html",
     "items": []
   },
   {
@@ -28,7 +8,27 @@
     "items": []
   },
   {
-    "listing": "/energy-carbon-economics.html",
+    "listing": "/articles.html",
+    "items": []
+  },
+  {
+    "listing": "/ai-agents.html",
+    "items": []
+  },
+  {
+    "listing": "/climate-energy-socioeconomic-systems.html",
+    "items": []
+  },
+  {
+    "listing": "/economics-public-policy.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": []
+  },
+  {
+    "listing": "/programming-technology.html",
     "items": []
   }
 ]
