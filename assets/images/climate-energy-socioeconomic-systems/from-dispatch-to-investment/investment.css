@@ -1,0 +1,9 @@
+/* Article 02 only: selectors scoped to inv-* classes. */
+.inv-series{border-left:3px solid #a64232;padding:.65rem 1rem;background:rgba(127,127,127,.055);margin:1rem 0 1.5rem;color:inherit}
+.inv-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.inv-panel{border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:.85rem;min-width:0}
+.inv-panel strong,.inv-panel small{display:block}.inv-panel strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.inv-interactive,.inv-cost{border:1px solid rgba(127,127,127,.32);border-radius:9px;padding:1rem;margin:1.3rem 0}
+.inv-interactive h3{font-size:1.1rem;margin:0 0 .75rem}.inv-interactive label{display:flex;justify-content:space-between;gap:.8rem;font-weight:600}.inv-interactive input{width:100%;accent-color:#a64232}.inv-interactive button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:5px;padding:.35rem .7rem}.inv-chart img,.inv-chart svg{width:100%;height:auto;display:block}.inv-ccgt{color:#b85b24;font-weight:600}.inv-ocgt{color:#6957bb;font-weight:600}
+.inv-cost-bar{display:flex;height:2rem;border-radius:5px;overflow:hidden;margin:.6rem 0;font-size:.85rem;font-weight:600}.inv-cost-bar span{display:flex;align-items:center;justify-content:center;color:white;background:#527f80;width:32.8%}.inv-cost-bar span+span{background:#a47b43;width:67.2%}
+@media(max-width:480px){.inv-comparison{gap:.4rem}.inv-panel{padding:.6rem}.inv-panel strong{font-size:1.05rem}}

@@ -1,0 +1,14 @@
+(()=>{"use strict";
+const FC=132274.8986975378,FO=60235.71932395716,MC=54.60315862068966,MO=75.31792926829269;
+const hstar=(FC-FO)/(MO-MC);
+const cost=(h)=>[FC+MC*h,FO+MO*h];
+const root=document.getElementById('inv-screening');if(!root)return;
+const input=root.querySelector('#inv-hours'),reset=root.querySelector('#inv-reset');
+const fmt=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+function draw(){const h=Number(input.value),[c,o]=cost(h); const X=t=>54+t/8760*540,Y=v=>220-v/760000*190;
+let grid='';for(let v=0;v<=600000;v+=200000)grid+=`<path d="M54 ${Y(v)}H594" stroke="#e4e5e8"/><text x="47" y="${Y(v)+4}" text-anchor="end">${v/1000}</text>`;
+for(let t=0;t<=8000;t+=2000)grid+=`<text x="${X(t)}" y="238" text-anchor="middle">${t.toLocaleString('en-US')}</text>`;
+root.querySelector('.inv-chart').innerHTML=`<svg viewBox="0 0 620 270" role="img" aria-label="Annual screening costs at ${h} hours" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="270" fill="white" rx="5"/><g font-family="system-ui,sans-serif" font-size="11" fill="#30343b">${grid}<path d="M54 30V220H594" fill="none" stroke="#30343b"/><path d="M54 ${Y(FC)}L594 ${Y(FC+MC*8760)}" stroke="#ed8846" stroke-width="3" fill="none"/><path d="M54 ${Y(FO)}L594 ${Y(FO+MO*8760)}" stroke="#6957bb" stroke-width="3" fill="none"/><path d="M${X(hstar)} 30V220" stroke="#8c9097" stroke-dasharray="4 4"/><text x="${X(hstar)}" y="20" text-anchor="middle">Break-even 3,478 h</text><path d="M${X(h)} 30V220" stroke="#253044" stroke-width="1.2"/><circle cx="${X(h)}" cy="${Y(c)}" r="4.5" fill="#ed8846" stroke="white"/><circle cx="${X(h)}" cy="${Y(o)}" r="4.5" fill="#6957bb" stroke="white"/><text x="324" y="260" text-anchor="middle">Full-load hours per year</text><text transform="translate(13 125) rotate(-90)" text-anchor="middle">Annual cost (thousand €/MW/year)</text><text x="575" y="${Y(FC+MC*8760)-8}" text-anchor="end" fill="#a84d13">CCGT</text><text x="575" y="${Y(FO+MO*8760)-8}" text-anchor="end" fill="#5440a7">OCGT</text></g></svg>`;
+root.querySelector('#inv-hours-value').textContent=h.toLocaleString('en-US')+' h';root.querySelector('#inv-ccgt-cost').textContent=fmt.format(c);root.querySelector('#inv-ocgt-cost').textContent=fmt.format(o);root.querySelector('#inv-result').textContent=Math.abs(c-o)<25?'Approximately equal annual costs (within €25 per MW/year).':(c<o?'CCGT':'OCGT')+' is cheaper by '+fmt.format(Math.abs(c-o))+' per MW/year.';}
+input.disabled=false;reset.disabled=false;input.addEventListener('input',draw);reset.addEventListener('click',()=>{input.value=Math.round(hstar);draw();});draw();
+})();
